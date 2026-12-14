@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1º Campeonato Brasileiro de Clipadores Amadores // @drpablomelo</title>
+  <meta name="description" content="Dispute R$ 10.000, R$ 5.000, 1 iPhone e contrato garantido no Top 10 com @drpablomelo. Duas categorias oficiais: Vídeo Já Editado e Clip Novo. 3 meses de arena, inscrição gratuita.">
+  <meta property="og:title" content="1º Campeonato Brasileiro de Clipadores Amadores // @drpablomelo">
+  <meta property="og:description" content="R$ 15 mil em prêmios + 1 iPhone + Contrato garantido para o Top 10. Escolha sua categoria: Vídeo Já Editado ou Clip Novo.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#05060a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Three.js 3D Arena Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <!-- HTML5 2D Particle Burst Overlay -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#inscricao">Ir para a inscrição</a>
+
+  <!-- HUD HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Início — Campeonato @drpablomelo">
+        <span class="brand-badge" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          <strong>@drpablomelo</strong>
+          <small>ARENA SEASON 01</small>
+        </span>
+      </a>
+
+      <div class="hud-meter" aria-label="Progresso de XP na arena">
+        <div class="hud-top">
+          <span id="hud-level" class="hud-level">LVL 01 // RECRUTA</span>
+          <span id="hud-xp" class="hud-xp">0 / 1000 XP</span>
+        </div>
+        <div class="hud-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="hud-progressbar">
+          <div class="hud-bar-fill" id="hud-bar-fill"></div>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#premios">Premiação</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#sobre-pablo">Dr. Pablo Melo</a></li>
+          <li><a href="#regras">Regras</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="audio-toggle" class="btn-audio" aria-pressed="false" aria-label="Ativar ou desativar efeitos sonoros">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="audio-label">SFX OFF</span>
+        </button>
+        <a class="btn btn-neon btn-sm" href="#inscricao">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO COM GIF DO DR. PABLO MELO AO LADO DAS ESCRITAS -->
+    <section class="hero section">
+      <div class="parallax-orb orb-cyan" data-parallax="0.22" aria-hidden="true"></div>
+      <div class="parallax-orb orb-magenta" data-parallax="-0.18" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            1º CAMPEONATO BRASILEIRO DE CLIPADORES AMADORES
+          </p>
+          <h1>
+            SEU CELULAR PODE VALER <span class="neon-gold">R$ 10.000</span> E UM <span class="neon-cyan">CONTRATO OFICIAL</span>.
+          </h1>
+          <p class="lead">
+            Durante <strong>3 meses</strong>, mais de <strong>500 clipadores amadores</strong> vão disputar o topo do algoritmo com cortes de <strong>@drpablomelo</strong>. Sem precisar aparecer, com inscrição 100% gratuita e <strong>duas categorias oficiais</strong> para você jogar do seu jeito: <strong>Vídeo Já Editado</strong> ou <strong>Clip Novo</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-neon btn-lg magnetic" href="#inscricao">
+              <span>GARANTIR MINHA VAGA GRÁTIS</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-glass btn-lg magnetic" href="#premios">Ver Prêmios em 3D</a>
+          </div>
+
+          <ul class="hero-specs" aria-label="Destaques da temporada">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              <span>Inscrição 100% Gratuita</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Anti-Bot Tolerância Zero</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+              <span>90 Dias // Top 10 Contratado</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GIF ANIMADO DO DR. PABLO MELO NA CAPA -->
+        <div class="hero-visual reveal" data-parallax="-0.06">
+          <div class="pablo-hero-stage tilt-card spotlight-card">
+            <img
+              src="./assets/dr-pablo-melo.gif"
+              alt="Animação oficial de Dr. Pablo Melo (@drpablomelo) para o 1º Campeonato Brasileiro de Clipadores Amadores"
+              width="540"
+              height="540"
+              fetchpriority="high"
+              class="pablo-gif"
+            >
+            <div class="floating-hud-tag tag-top-left">
+              <span class="tag-kicker">HOST OFICIAL</span>
+              <strong>DR. PABLO MELO</strong>
+            </div>
+            <div class="floating-hud-tag tag-bottom-right">
+              <span class="tag-kicker">PREMIAÇÃO + CARREIRA</span>
+              <strong>R$ 15 MIL + IPHONE + TOP 10</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SEASON 01 // @DRPABLOMELO</span>
+        <span class="sep">//</span>
+        <span class="gold">1º LUGAR R$ 10.000</span>
+        <span class="sep">//</span>
+        <span>2º LUGAR R$ 5.000</span>
+        <span class="sep">//</span>
+        <span class="cyan">3º LUGAR IPHONE 360</span>
+        <span class="sep">//</span>
+        <span class="magenta">TOP 10 CONTRATO GARANTIDO</span>
+        <span class="sep">//</span>
+        <span>VÍDEO JÁ EDITADO &amp; CLIP NOVO</span>
+        <span class="sep">//</span>
+        <span>SEASON 01 // @DRPABLOMELO</span>
+        <span class="sep">//</span>
+        <span class="gold">1º LUGAR R$ 10.000</span>
+        <span class="sep">//</span>
+        <span>2º LUGAR R$ 5.000</span>
+        <span class="sep">//</span>
+        <span class="cyan">3º LUGAR IPHONE 360</span>
+        <span class="sep">//</span>
+        <span class="magenta">TOP 10 CONTRATO GARANTIDO</span>
+        <span class="sep">//</span>
+        <span>VÍDEO JÁ EDITADO &amp; CLIP NOVO</span>
+      </div>
+    </div>
+
+    <!-- PREMIAÇÃO COM THREE.JS 3D EM CADA CARD + IPHONE 360 INTERATIVO -->
+    <section id="premios" class="section section-glass">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow-text">LOOT DA TEMPORADA // OBJETOS 3D INTERATIVOS</p>
+          <h2>Premiação Oficial da Arena</h2>
+          <p class="section-sub">Prêmios reais entregues aos melhores resultados orgânicos dos 90 dias. Arraste o iPhone do 3º lugar para girar em 360°.</p>
+        </div>
+
+        <div class="loot-grid">
+          <!-- 1º LUGAR THREE.JS -->
+          <article class="loot-card loot-gold spotlight-card reveal">
+            <div class="loot-top">
+              <span class="rank-chip rank-gold">1º COLOCADO</span>
+              <span class="loot-type">OURO // PIX DIRETO</span>
+            </div>
+            <div class="prize-3d-wrap">
+              <canvas id="prize-canvas-1" class="prize-canvas" aria-label="Animação 3D em Three.js do prêmio de 10 mil reais"></canvas>
+            </div>
+            <strong class="loot-value">R$ 10.000</strong>
+            <p class="loot-desc">Dez mil reais na conta via Pix, título de Campeão Brasileiro de Clipadores e contrato oficial garantido com o Dr. Pablo Melo.</p>
+            <div class="loot-bar"><span style="inline-size: 100%"></span></div>
+          </article>
+
+          <!-- 2º LUGAR THREE.JS -->
+          <article class="loot-card loot-silver spotlight-card reveal">
+            <div class="loot-top">
+              <span class="rank-chip rank-silver">2º COLOCADO</span>
+              <span class="loot-type">PLATINA // PIX DIRETO</span>
+            </div>
+            <div class="prize-3d-wrap">
+              <canvas id="prize-canvas-2" class="prize-canvas" aria-label="Animação 3D em Three.js do prêmio de 5 mil reais"></canvas>
+            </div>
+            <strong class="loot-value">R$ 5.000</strong>
+            <p class="loot-desc">Cinco mil reais via Pix, reconhecimento nacional na live final e vaga garantida no Top 10 contratado.</p>
+            <div class="loot-bar"><span style="inline-size: 74%"></span></div>
+          </article>
+
+          <!-- 3º LUGAR IPHONE 360° THREE.JS -->
+          <article class="loot-card loot-iphone spotlight-card reveal">
+            <div class="loot-top">
+              <span class="rank-chip rank-cyan">3º COLOCADO</span>
+              <span class="loot-type">ARRASTE PARA GIRAR 360°</span>
+            </div>
+            <div class="prize-3d-wrap prize-360-wrap">
+              <canvas id="prize-canvas-3" class="prize-canvas" aria-label="Modelo 3D interativo em 360 graus do iPhone do 3º lugar"></canvas>
+              <span class="badge-360" aria-hidden="true">360° INTERATIVO</span>
+            </div>
+            <strong class="loot-value">1 iPhone Novo</strong>
+            <p class="loot-desc">Aparelho novo lacrado para elevar sua produção mobile para o próximo nível + contrato garantido no Top 10.</p>
+            <div class="loot-bar"><span style="inline-size: 56%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAS CATEGORIAS OFICIAIS (SUBSTITUINDO TIMES) -->
+    <section id="categorias" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow-text">DOIS MODOS DE JOGO // ESCOLHA SUA ARENA</p>
+          <h2>Duas Categorias Oficiais para Competir</h2>
+          <p class="section-sub">Seja você iniciante querendo postar rápido ou editor criativo criando cortes do zero, existe uma trilha feita para você.</p>
+        </div>
+
+        <div class="category-tabs reveal" role="tablist" aria-label="Explorar categorias do campeonato">
+          <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat="editado">
+            CATEGORIA 01 // VÍDEO JÁ EDITADO
+          </button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="novo">
+            CATEGORIA 02 // CLIP NOVO
+          </button>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card active-cat tilt-card spotlight-card reveal" data-cat-card="editado">
+            <div class="cat-header">
+              <span class="rank-chip rank-cyan">CATEGORIA 01</span>
+              <span class="cat-tag">VELOCIDADE &amp; DISTRIBUIÇÃO</span>
+            </div>
+            <h3>Vídeo Já Editado</h3>
+            <p class="body-copy">
+              Perfeita para quem quer começar a gerar visualizações hoje mesmo sem dominar softwares complexos. Você recebe vídeos já prontos e editados nos Drops oficiais e foca 100% em <strong>estratégia de postagem, horários, legendas chamativas, capas e constância</strong>.
+            </p>
+            <ul class="check-list">
+              <li>Vídeos prontos liberados toda semana no WhatsApp</li>
+              <li>Ideal para iniciantes e quem edita apenas pelo celular</li>
+              <li>Foco em volume inteligente, retenção e explosão de alcance</li>
+            </ul>
+          </article>
+
+          <article class="category-card tilt-card spotlight-card reveal" data-cat-card="novo">
+            <div class="cat-header">
+              <span class="rank-chip rank-gold">CATEGORIA 02</span>
+              <span class="cat-tag">EDIÇÃO ORIGINAL &amp; CRIATIVIDADE</span>
+            </div>
+            <h3>Clip Novo</h3>
+            <p class="body-copy">
+              Feita para quem quer colocar identidade própria na edição. Você pega os <strong>materiais brutos oficiais</strong> (podcasts, entrevistas, aulas e bastidores do Dr. Pablo Melo) e cria cortes inéditos do zero — com gancho nos 3 primeiros segundos, ritmo acelerado, B-rolls e legenda dinâmica.
+            </p>
+            <ul class="check-list">
+              <li>Acesso ao acervo de vídeos brutos inéditos toda semana</li>
+              <li>Liberdade criativa para criar ganchos e estilos que viralizam</li>
+              <li>Alto destaque para conquistar o contrato profissional no Top 10</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM É O DR. PABLO MELO -->
+    <section id="sobre-pablo" class="section section-glass">
+      <div class="container pablo-bio-grid">
+        <div class="pablo-portrait-card tilt-card spotlight-card reveal">
+          <img
+            src="./assets/dr-pablo-melo.jpg"
+            alt="Retrato oficial de Dr. Pablo Melo (@drpablomelo)"
+            width="900"
+            height="900"
+            loading="lazy"
+            class="pablo-portrait-img"
+          >
+          <div class="portrait-caption">
+            <span class="rank-chip rank-gold">MENTOR &amp; HOST</span>
+            <strong>Dr. Pablo Melo</strong>
+            <a href="https://www.instagram.com/drpablomelo/" target="_blank" rel="noopener noreferrer">@drpablomelo no Instagram</a>
+          </div>
+        </div>
+
+        <div class="pablo-bio-copy reveal">
+          <p class="eyebrow-text">QUEM ESTÁ POR TRÁS DA ARENA</p>
+          <h2>Conheça o Dr. Pablo Melo</h2>
+          <p class="body-copy">
+            <strong>Dr. Pablo Melo (@drpablomelo)</strong> une autoridade, presença marcante e comunicação direta — exatamente os três ingredientes que fazem um vídeo curto prender atenção nos primeiros segundos e explodir em compartilhamentos no TikTok, Instagram Reels e YouTube Shorts.
+          </p>
+          <p class="body-copy">
+            Neste <strong>1º Campeonato Brasileiro de Clipadores Amadores</strong>, o objetivo é claro: formar a maior tropa de distribuição orgânica do país e revelar novos talentos da edição digital. Por isso, além dos prêmios em dinheiro e do iPhone, os <strong>10 melhores clipadores da temporada saem com contrato garantido de trabalho</strong> diretamente ao lado dele.
+          </p>
+
+          <div class="pablo-highlights">
+            <div class="highlight-box">
+              <strong>FALA DE ALTO IMPACTO</strong>
+              <span>Conteúdo forte, direto e altamente compartilhável — ouro puro para cortes virais.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>TOP 10 CONTRATADO</strong>
+              <span>Oportunidade real de transformar edição amadora em carreira profissional remunerada.</span>
+            </div>
+          </div>
+
+          <div class="bio-cta">
+            <a class="btn btn-glass" href="https://www.instagram.com/drpablomelo/" target="_blank" rel="noopener noreferrer">
+              Ver perfil oficial @drpablomelo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARENA DE EDIÇÃO (LIVE HTML5 CANVAS TIMELINE + 3 ATOS) -->
+    <section id="arena-edicao" class="section">
+      <div class="container">
+        <div class="arena-split">
+          <div class="reveal">
+            <p class="eyebrow-text">JORNADA DE 90 DIAS</p>
+            <h2>Três meses estruturados para você evoluir e vencer</h2>
+            <p class="body-copy">
+              Nada de competição parada: a temporada é dividida em <strong>3 atos</strong> com placares quinzenais, semanas de pontuação dobrada e drops inéditos toda semana para manter o ritmo lá em cima do dia 1 ao dia 90.
+            </p>
+
+            <ol class="quest-list">
+              <li>
+                <span class="quest-num">01</span>
+                <div>
+                  <strong>Mês 1 — Aquecimento &amp; Corte de Ativação</strong>
+                  <p>Entre na Comunidade do WhatsApp, escolha sua categoria e publique seu primeiro corte válido nos primeiros 7 dias.</p>
+                </div>
+              </li>
+              <li>
+                <span class="quest-num">02</span>
+                <div>
+                  <strong>Mês 2 — Sprints 2x &amp; Desafio Gol de Ouro</strong>
+                  <p>Semanas com multiplicador em vídeos estratégicos e bônus de pontos para quem acertar o corte mais viral da semana.</p>
+                </div>
+              </li>
+              <li>
+                <span class="quest-num">03</span>
+                <div>
+                  <strong>Mês 3 — Reta Final &amp; Live de Premiação</strong>
+                  <p>Placar semanal, auditoria obrigatória via Analytics e transmissão ao vivo anunciando o pódio e os 10 contratados.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="timeline-stage tilt-card spotlight-card reveal">
+            <div class="stage-bar">
+              <span class="stage-title">TIMELINE VIRAL 9:16 // HTML5 CANVAS</span>
+              <span class="stage-live"><span class="pulse-dot" aria-hidden="true"></span> 60 FPS</span>
+            </div>
+            <canvas id="timeline-canvas" width="560" height="320" aria-label="Visualização animada de timeline de edição de cortes virais"></canvas>
+            <div class="stage-metrics">
+              <div>
+                <span>GANCHO INICIAL</span>
+                <strong class="neon-cyan">00:00 — 00:03</strong>
+              </div>
+              <div>
+                <span>RETENÇÃO ALVO</span>
+                <strong class="neon-gold">78%+ AVG</strong>
+              </div>
+              <div>
+                <span>RITMO SAUDÁVEL</span>
+                <strong class="neon-magenta">3–5 CORTES/DIA</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE PATENTE + CONTRATO -->
+    <section id="simulador" class="section section-glass">
+      <div class="container">
+        <div class="simulator-box tilt-card spotlight-card reveal">
+          <div class="sim-header">
+            <div>
+              <p class="eyebrow-text">SISTEMA DE PATENTES</p>
+              <h2>Simule sua escalada nos 3 meses</h2>
+              <p class="section-sub">Arraste a barra de visualizações orgânicas acumuladas para descobrir sua patente e o que você desbloqueia na temporada.</p>
+            </div>
+            <div class="sim-badge-display">
+              <span class="sim-rank-tag">PATENTE ATUAL</span>
+              <strong id="sim-rank-name">CLIPADOR VALIDADO</strong>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <label for="views-slider" class="sim-label">
+              Views orgânicas acumuladas: <strong id="sim-views-value" class="neon-cyan">250.000 views</strong>
+            </label>
+            <input type="range" id="views-slider" min="10000" max="5000000" step="10000" value="250000">
+            <div class="sim-scale" aria-hidden="true">
+              <span>10K</span>
+              <span>100K</span>
+              <span>500K</span>
+              <span>1M</span>
+              <span>3M+</span>
+            </div>
+          </div>
+
+          <div class="sim-unlocks" id="sim-unlocks" aria-live="polite">
+            <div class="unlock-pill active" data-threshold="10000">TIER 01 // Corte Validado (10k+)</div>
+            <div class="unlock-pill active" data-threshold="100000">TIER 02 // Patente 100k + Destaque</div>
+            <div class="unlock-pill" data-threshold="500000">TIER 03 // Em Ascensão (500k+)</div>
+            <div class="unlock-pill" data-threshold="1000000">TIER 04 // Clube do Milhão + Card Oficial</div>
+            <div class="unlock-pill" data-threshold="3000000">TIER MAX // Zona Top 10 + Contrato</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGRAS & ANTI-BOT -->
+    <section id="regras" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow-text">PROTOCOLO DE FAIR PLAY</p>
+          <h2>Regras Oficiais &amp; Tolerância Zero</h2>
+        </div>
+
+        <div class="alert-danger reveal" role="region" aria-label="Regra de tolerância zero contra bots">
+          <div class="alert-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M12 8v4M12 16h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>TOLERÂNCIA ZERO CONTRA BOTS E VISUALIZAÇÕES ARTIFICIAIS</strong>
+            <p>
+              Qualquer uso de bots, compra de views, curtidas, comentários ou automação artificial resulta em <strong>desclassificação imediata e permanente</strong>. Todos os finalistas passam por auditoria obrigatória via gravação de tela abrindo o <em>Analytics</em> nativo da plataforma.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid cols-2">
+          <article class="card spotlight-card reveal">
+            <span class="card-index">REGRA 01</span>
+            <h3>Elegibilidade &amp; Categorias</h3>
+            <ul class="plain-list">
+              <li>Aberto a clipadores amadores — 1 inscrição por CPF (até <strong>3 perfis por plataforma</strong> declarados).</li>
+              <li>Você pode competir em <strong>Vídeo Já Editado</strong>, <strong>Clip Novo</strong> ou em ambas.</li>
+              <li><strong>Corte de Ativação:</strong> publique ao menos 1 vídeo oficial nos primeiros 7 dias.</li>
+            </ul>
+          </article>
+
+          <article class="card spotlight-card reveal">
+            <span class="card-index">REGRA 02</span>
+            <h3>Rastreio, Qualidade &amp; Imagem</h3>
+            <ul class="plain-list">
+              <li>Válido no <strong>TikTok</strong>, <strong>Instagram Reels</strong> e <strong>YouTube Shorts</strong>.</li>
+              <li>Obrigatório marcar <strong>@drpablomelo</strong> e usar <strong>#CampeonatoPabloMelo</strong> na legenda.</li>
+              <li>Proibido distorcer falas ou associar a imagem a apostas, política ou promessas irreais.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO DE INSCRIÇÃO -->
+    <section id="inscricao" class="section section-glass">
+      <div class="container form-section-grid">
+        <div class="form-intro reveal">
+          <p class="eyebrow-text">CHEFÃO FINAL // GARANTA SUA VAGA</p>
+          <h2>Entre na Arena Agora</h2>
+          <p class="body-copy">
+            Preencha sua ficha em menos de 30 segundos, escolha sua categoria e libere acesso imediato à <strong>Comunidade Oficial do WhatsApp</strong>.
+          </p>
+
+          <div class="contract-mini-card">
+            <img
+              src="./assets/contract-emblem.jpg"
+              alt="Emblema metálico VIP do Contrato Garantido Top 10"
+              width="240"
+              height="240"
+              loading="lazy"
+            >
+            <div>
+              <span class="rank-chip rank-magenta">TOP 10 GERAL</span>
+              <strong>Contrato Garantido</strong>
+              <p>Os 10 melhores do campeonato trabalham oficialmente junto com o Dr. Pablo Melo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card tilt-card spotlight-card reveal">
+          <form id="signup-form" novalidate aria-labelledby="form-title">
+            <h3 id="form-title">Ficha de Inscrição Oficial</h3>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="company-website">Não preencha este campo</label>
+              <input type="text" id="company-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="full-name">Nome completo <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="full-name"
+                name="full_name"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                minlength="3"
+                aria-describedby="full-name-error"
+              >
+              <span class="error-msg" id="full-name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="whatsapp">WhatsApp (com DDD) <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                autocomplete="tel"
+                inputmode="tel"
+                enterkeyhint="next"
+                required
+                aria-describedby="whatsapp-hint whatsapp-error"
+              >
+              <span class="hint" id="whatsapp-hint">Ex.: (11) 99999-9999</span>
+              <span class="error-msg" id="whatsapp-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="handle">@ do seu perfil principal <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="handle"
+                name="handle"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                required
+                minlength="2"
+                aria-describedby="handle-hint handle-error"
+              >
+              <span class="hint" id="handle-hint">Pode ser perfil novo de cortes (ex.: @cortesdopablo)</span>
+              <span class="error-msg" id="handle-error" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="field fieldset-radio">
+              <legend>Categoria escolhida <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-group">
+                <label class="radio-option" for="cat-editado">
+                  <input type="radio" id="cat-editado" name="category" value="Vídeo Já Editado" required>
+                  <span>Vídeo Já Editado</span>
+                </label>
+                <label class="radio-option" for="cat-novo">
+                  <input type="radio" id="cat-novo" name="category" value="Clip Novo">
+                  <span>Clip Novo</span>
+                </label>
+                <label class="radio-option" for="cat-ambas">
+                  <input type="radio" id="cat-ambas" name="category" value="Ambas as Categorias">
+                  <span>Ambas</span>
+                </label>
+              </div>
+              <span class="error-msg" id="category-error" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="field fieldset-radio">
+              <legend>Plataforma principal <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-group">
+                <label class="radio-option" for="plat-tiktok">
+                  <input type="radio" id="plat-tiktok" name="platform" value="TikTok" required>
+                  <span>TikTok</span>
+                </label>
+                <label class="radio-option" for="plat-reels">
+                  <input type="radio" id="plat-reels" name="platform" value="Instagram Reels">
+                  <span>Instagram Reels</span>
+                </label>
+                <label class="radio-option" for="plat-shorts">
+                  <input type="radio" id="plat-shorts" name="platform" value="YouTube Shorts">
+                  <span>YouTube Shorts</span>
+                </label>
+              </div>
+              <span class="error-msg" id="platform-error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="field field-checkbox">
+              <div class="checkbox-row">
+                <input type="checkbox" id="accept-rules" name="accept_rules" required aria-describedby="rules-error">
+                <label for="accept-rules">
+                  Aceito as regras da arena e sei que usar <strong>bots</strong> gera desclassificação imediata.
+                </label>
+              </div>
+              <span class="error-msg" id="rules-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-neon btn-block btn-lg">
+              Confirmar Inscrição e Ir para o WhatsApp
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <p class="eyebrow-text">CENTRAL DE DÚVIDAS</p>
+          <h2 id="faq-heading">Perguntas Frequentes</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details name="faq">
+            <summary>Qual a diferença entre Vídeo Já Editado e Clip Novo?</summary>
+            <p>Em Vídeo Já Editado você recebe vídeos prontos e foca na estratégia de postagem e alcance. Em Clip Novo você recebe os vídeos brutos do Dr. Pablo Melo e cria seus próprios cortes inéditos do zero.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Preciso aparecer nos vídeos para participar?</summary>
+            <p>Não. Você trabalha apenas nos bastidores postando e editando os conteúdos oficiais do Dr. Pablo Melo.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Posso criar contas novas só para o campeonato?</summary>
+            <p>Sim, você pode operar até 3 perfis por plataforma vinculados ao seu CPF.</p>
+          </details>
+
+          <details name="faq">
+            <summary>Como funciona o contrato garantido para o Top 10?</summary>
+            <p>Ao final dos 3 meses, os 10 melhores colocados do ranking geral auditado recebem proposta oficial de contrato contínuo junto com o Dr. Pablo Melo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>@drpablomelo</strong> // 1º Campeonato Brasileiro de Clipadores Amadores</p>
+      <p class="footer-note">Concurso de mérito e desempenho • Inscrição gratuita • 90 dias de duração</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
