@@ -16,25 +16,25 @@ function createMiniStage(canvasId) {
     return null;
   }
 
-  const width = canvas.clientWidth || 320;
-  const height = canvas.clientHeight || 240;
+  const width = canvas.clientWidth || 340;
+  const height = canvas.clientHeight || 260;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(width, height, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.28;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 50);
   camera.position.set(0, 0.2, 5.2);
 
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x1a1a1a, 1.0);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x1a1a1a, 1.05);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
   keyLight.position.set(4, 5, 5);
   scene.add(keyLight);
 
-  const rimOrange = new THREE.PointLight(0xf2541b, 22, 18);
+  const rimOrange = new THREE.PointLight(0xff4d00, 24, 18);
   rimOrange.position.set(-3.5, 2, 3.2);
   scene.add(rimOrange);
 
@@ -43,8 +43,8 @@ function createMiniStage(canvasId) {
   scene.add(rimWarm);
 
   const resize = () => {
-    const w = canvas.clientWidth || 320;
-    const h = canvas.clientHeight || 240;
+    const w = canvas.clientWidth || 340;
+    const h = canvas.clientHeight || 260;
     if (w > 0 && h > 0) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -62,30 +62,29 @@ function makeScreenTexture() {
   c.height = 1024;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#111111';
+  ctx.fillStyle = '#0d0d0d';
   ctx.fillRect(0, 0, 512, 1024);
 
-  // Clean editorial orange accent band
-  ctx.fillStyle = '#f2541b';
-  ctx.fillRect(0, 360, 512, 230);
+  ctx.fillStyle = '#ff4d00';
+  ctx.fillRect(0, 355, 512, 235);
 
   // Dynamic Island
-  ctx.fillStyle = '#050505';
+  ctx.fillStyle = '#040404';
   ctx.beginPath();
   ctx.roundRect(176, 36, 160, 42, 21);
   ctx.fill();
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 56px "Bricolage Grotesque", sans-serif';
+  ctx.font = '800 58px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText('3º LUGAR', 256, 465);
 
-  ctx.fillStyle = '#111111';
-  ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#0d0d0d';
+  ctx.font = '700 32px sans-serif';
   ctx.fillText('1 iPhone Novo', 256, 535);
 
-  ctx.fillStyle = '#f7f5f2';
-  ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#f7f4ef';
+  ctx.font = '700 28px sans-serif';
   ctx.fillText('@drpablomelo', 256, 860);
 
   const tex = new THREE.CanvasTexture(c);
@@ -98,26 +97,26 @@ export function initPrizeScenes() {
   const stages = [];
 
   // ==========================================
-  // 1º LUGAR: R$ 10.000 — MEDALHÃO LARANJA-OURO E ÔNIX
+  // 1º LUGAR: R$ 10.000 — MEDALHÃO LARANJA & OURO
   // ==========================================
   const s1 = createMiniStage('prize-canvas-1');
   if (s1) {
     const group = new THREE.Group();
     const metalMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf2541b,
+      color: 0xff4d00,
       metalness: 0.92,
       roughness: 0.16,
       clearcoat: 1.0,
-      emissive: 0x3b1200,
+      emissive: 0x3b1000,
       emissiveIntensity: 0.4,
     });
 
-    const medallion = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.24, 48), metalMat);
+    const medallion = new THREE.Mesh(new THREE.CylinderGeometry(1.26, 1.26, 0.24, 48), metalMat);
     medallion.rotation.x = Math.PI / 2;
     group.add(medallion);
 
     const innerCore = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.58, 0),
+      new THREE.OctahedronGeometry(0.6, 0),
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
         metalness: 0.95,
@@ -127,7 +126,7 @@ export function initPrizeScenes() {
     group.add(innerCore);
 
     const halo = new THREE.Mesh(
-      new THREE.TorusGeometry(1.68, 0.045, 16, 72),
+      new THREE.TorusGeometry(1.74, 0.045, 16, 72),
       new THREE.MeshStandardMaterial({
         color: 0xff9a44,
         metalness: 0.92,
@@ -140,7 +139,7 @@ export function initPrizeScenes() {
     stages.push({
       ...s1,
       update: (t) => {
-        group.rotation.y = t * 0.75;
+        group.rotation.y = t * 0.72;
         group.position.y = Math.sin(t * 1.8) * 0.1;
         halo.rotation.x = t * 0.9;
         innerCore.rotation.z = -t * 1.1;
@@ -149,13 +148,13 @@ export function initPrizeScenes() {
   }
 
   // ==========================================
-  // 2º LUGAR: R$ 5.000 — PRISMA PRATA E LARANJA
+  // 2º LUGAR: R$ 5.000 — PRISMA PRATA & LARANJA
   // ==========================================
   const s2 = createMiniStage('prize-canvas-2');
   if (s2) {
     const group = new THREE.Group();
     const silverMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe6e4e0,
+      color: 0xebe8e2,
       metalness: 0.94,
       roughness: 0.14,
       clearcoat: 1.0,
@@ -166,9 +165,9 @@ export function initPrizeScenes() {
     group.add(prism);
 
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.6, 0.04, 16, 72),
+      new THREE.TorusGeometry(1.62, 0.04, 16, 72),
       new THREE.MeshStandardMaterial({
-        color: 0xf2541b,
+        color: 0xff4d00,
         metalness: 0.85,
         roughness: 0.2,
       })
@@ -189,7 +188,7 @@ export function initPrizeScenes() {
   }
 
   // ==========================================
-  // 3º LUGAR: 1 iPHONE EM 360° INTERATIVO
+  // 3º LUGAR: 1 iPHONE 360° INTERATIVO + PLAY/PAUSE
   // ==========================================
   const s3 = createMiniStage('prize-canvas-3');
   if (s3) {
@@ -241,7 +240,6 @@ export function initPrizeScenes() {
     backGlass.position.z = -0.095;
     phone.add(backGlass);
 
-    // Pro Camera Plateau
     const camBump = new THREE.Mesh(
       new THREE.BoxGeometry(0.68, 0.72, 0.08),
       new THREE.MeshPhysicalMaterial({
@@ -284,8 +282,18 @@ export function initPrizeScenes() {
     s3.scene.add(phone);
 
     let isDragging = false;
+    let autoSpin = true;
     let lastX = 0;
     let userRotY = 0;
+
+    const spinBtn = document.getElementById('toggle-360-spin');
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        spinBtn.setAttribute('aria-pressed', String(autoSpin));
+        spinBtn.textContent = autoSpin ? 'Pausar rotação' : 'Girar 360°';
+      });
+    }
 
     s3.canvas.style.cursor = 'grab';
     s3.canvas.addEventListener('pointerdown', (e) => {
@@ -310,7 +318,7 @@ export function initPrizeScenes() {
     stages.push({
       ...s3,
       update: (t) => {
-        if (!isDragging) userRotY += 0.013;
+        if (!isDragging && autoSpin) userRotY += 0.013;
         phone.rotation.y = userRotY;
         phone.rotation.x = 0.08 + Math.sin(t * 1.4) * 0.05;
         phone.position.y = Math.sin(t * 1.6) * 0.08;

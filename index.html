@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>1º Campeonato Brasileiro de Clipadores Amadores — Dr. Pablo Melo</title>
-  <meta name="description" content="Concorra a R$ 10.000, R$ 5.000, 1 iPhone e contrato garantido no Top 10 com @drpablomelo. Duas categorias oficiais: Vídeo Já Editado e Clip Novo. Duração de 3 meses, inscrição gratuita.">
+  <meta name="description" content="Concorra a R$ 10.000, R$ 5.000, 1 iPhone e contrato garantido no Top 10 com @drpablomelo. Duas categorias oficiais: Vídeo Já Editado e Clip Novo. 3 meses de disputa, inscrição gratuita.">
   <meta property="og:title" content="1º Campeonato Brasileiro de Clipadores Amadores — Dr. Pablo Melo">
   <meta property="og:description" content="R$ 15 mil em prêmios, 1 iPhone e contrato garantido para os 10 melhores clipadores. Inscrição gratuita.">
   <meta property="og:type" content="website">
@@ -12,400 +12,523 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#inscricao">Ir para a inscrição</a>
 
+  <!-- HEADER EDITORIAL -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#topo" aria-label="Início, Campeonato Dr. Pablo Melo">
         <span class="brand-mark" aria-hidden="true">PM</span>
-        <span class="brand-name">@drpablomelo</span>
+        <span class="brand-text">
+          <strong>Dr. Pablo Melo</strong>
+          <small>@drpablomelo</small>
+        </span>
       </a>
 
       <nav class="site-nav" aria-label="Navegação principal">
         <ul>
-          <li><a href="#premios">Premiação</a></li>
+          <li><a href="#premios">Premiação 3D</a></li>
           <li><a href="#categorias">Categorias</a></li>
-          <li><a href="#sobre-pablo">Dr. Pablo Melo</a></li>
+          <li><a href="#sobre-pablo">Sobre o Host</a></li>
+          <li><a href="#jornada">Simulador</a></li>
           <li><a href="#regras">Regras</a></li>
-          <li><a href="#faq">Dúvidas</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn-primary btn-sm" href="#inscricao">Inscrever-se grátis</a>
+      <a class="btn btn-black btn-sm" href="#inscricao">Inscrever-se grátis</a>
     </div>
   </header>
 
   <main id="topo">
-    <!-- HERO: BRANCO LIMPO + TIPOGRAFIA ELABORADA + GIF DO DR. PABLO MELO -->
+    <!-- 1. ARCHITECTURAL EDITORIAL HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>1º Campeonato Brasileiro de Clipadores Amadores.</h1>
-          <p class="hero-lead">
-            Durante 3 meses, mais de 500 clipadores vão disputar visualizações orgânicas com cortes de <strong>@drpablomelo</strong>. São <strong>R$ 10.000 no 1º lugar</strong>, <strong>R$ 5.000 no 2º</strong>, <strong>1 iPhone no 3º</strong> e <strong>contrato garantido de trabalho para o Top 10</strong>.
-          </p>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Transforme cortes em
+              <span class="highlight-orange">R$ 10.000</span>
+              e um contrato oficial.
+            </h1>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#inscricao">Garantir minha vaga grátis</a>
-            <a class="btn btn-outline btn-lg" href="#premios">Ver prêmios em 3D</a>
+            <p class="hero-lead">
+              Chegou o <strong>1º Campeonato Brasileiro de Clipadores Amadores</strong> com <strong>@drpablomelo</strong>. Durante 3 meses, mais de 500 clipadores disputam visualizações orgânicas em duas categorias oficiais, concorrendo a R$ 15 mil em prêmios, 1 iPhone novo e contrato garantido para o Top 10.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-orange btn-lg" href="#inscricao">Garantir minha vaga grátis</a>
+              <a class="btn btn-outline btn-lg" href="#premios">Explorar prêmios em 3D</a>
+            </div>
+
+            <dl class="hero-ledger">
+              <div>
+                <dt>Premiação principal</dt>
+                <dd>R$ 15 mil + iPhone</dd>
+              </div>
+              <div>
+                <dt>Carreira garantida</dt>
+                <dd>Top 10 contratado</dd>
+              </div>
+              <div>
+                <dt>Duração oficial</dt>
+                <dd>90 dias de disputa</dd>
+              </div>
+            </dl>
           </div>
 
-          <dl class="hero-facts">
-            <div>
-              <dt>Duração</dt>
-              <dd>3 meses (90 dias)</dd>
-            </div>
-            <div>
-              <dt>Categorias</dt>
-              <dd>Vídeo Já Editado e Clip Novo</dd>
-            </div>
-            <div>
-              <dt>Inscrição</dt>
-              <dd>100% gratuita</dd>
-            </div>
-          </dl>
-        </div>
+          <div class="hero-stage">
+            <div class="stage-offset-block" aria-hidden="true"></div>
+            <figure class="hero-frame">
+              <img
+                src="./assets/dr-pablo-melo.gif"
+                alt="Retrato animado de Dr. Pablo Melo (@drpablomelo)"
+                width="540"
+                height="540"
+                fetchpriority="high"
+                class="hero-gif"
+              >
+              <figcaption class="hero-frame-bar">
+                <strong>Dr. Pablo Melo</strong>
+                <span>Host oficial da 1ª edição</span>
+              </figcaption>
+            </figure>
 
-        <figure class="hero-media">
-          <img
-            src="./assets/dr-pablo-melo.gif"
-            alt="Retrato animado de Dr. Pablo Melo (@drpablomelo)"
-            width="540"
-            height="540"
-            fetchpriority="high"
-            class="hero-gif"
-          >
-          <figcaption class="hero-caption">
-            <strong>Dr. Pablo Melo</strong>
-            <span>Host oficial do campeonato</span>
-          </figcaption>
-        </figure>
+            <!-- Selo Editorial Rotativo em SVG -->
+            <div class="rotating-seal" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="112" height="112">
+                <defs>
+                  <path id="seal-circle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="#0d0d0d" />
+                <text fill="#ffffff" font-size="9.2" font-weight="700" letter-spacing="2.3">
+                  <textPath href="#seal-circle">1ª EDIÇÃO • @DRPABLOMELO • INSCRIÇÃO GRÁTIS • </textPath>
+                </text>
+                <circle cx="60" cy="60" r="14" fill="#ff4d00" />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PREMIAÇÃO COM THREE.JS 3D EM CADA PRÊMIO + IPHONE 360° -->
-    <section id="premios" class="section section-tinted">
+    <!-- 2. FULL-BLEED VIVID ORANGE MANIFESTO MARQUEE -->
+    <div class="orange-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>1º Lugar R$ 10.000 no Pix</span>
+        <span class="ticker-dot"></span>
+        <span>2º Lugar R$ 5.000 no Pix</span>
+        <span class="ticker-dot"></span>
+        <span>3º Lugar 1 iPhone Novo</span>
+        <span class="ticker-dot"></span>
+        <span>Top 10 com Contrato Garantido</span>
+        <span class="ticker-dot"></span>
+        <span>Vídeo Já Editado e Clip Novo</span>
+        <span class="ticker-dot"></span>
+        <span>1º Lugar R$ 10.000 no Pix</span>
+        <span class="ticker-dot"></span>
+        <span>2º Lugar R$ 5.000 no Pix</span>
+        <span class="ticker-dot"></span>
+        <span>3º Lugar 1 iPhone Novo</span>
+        <span class="ticker-dot"></span>
+        <span>Top 10 com Contrato Garantido</span>
+        <span class="ticker-dot"></span>
+        <span>Vídeo Já Editado e Clip Novo</span>
+        <span class="ticker-dot"></span>
+      </div>
+    </div>
+
+    <!-- 3. ASYMMETRIC EDITORIAL 3D PODIUM (THREE.JS + IPHONE 360°) -->
+    <section id="premios" class="section section-ivory">
       <div class="container">
-        <div class="section-head">
-          <h2>Premiação oficial em 3D</h2>
-          <p class="section-lead">Prêmios reais entregues aos melhores desempenhos orgânicos da temporada. Arraste o iPhone do 3º lugar para girar em 360°.</p>
+        <div class="section-header-split reveal">
+          <h2>O pódio oficial em 3D</h2>
+          <p>Três prêmios de impacto imediato para os maiores geradores de visualizações orgânicas dos 90 dias, além de contrato oficial para os 10 melhores.</p>
         </div>
 
-        <div class="prizes-grid">
-          <article class="prize-card prize-featured">
-            <div class="prize-stage">
-              <canvas id="prize-canvas-1" class="prize-canvas" aria-label="Animação 3D em Three.js do 1º lugar"></canvas>
+        <!-- 1º LUGAR EM DESTAQUE HORIZONTAL (HERO DO PÓDIO) -->
+        <article class="podium-hero reveal">
+          <div class="podium-vitrine vitrine-large">
+            <canvas id="prize-canvas-1" class="prize-canvas" aria-label="Medalhão 3D giratório do 1º lugar de 10 mil reais"></canvas>
+            <span class="vitrine-tag">1º colocado geral</span>
+          </div>
+          <div class="podium-hero-copy">
+            <span class="prize-kicker">Campeão Brasileiro</span>
+            <strong class="podium-mega-value">R$ 10.000</strong>
+            <p>
+              Dez mil reais pagos diretamente via Pix ao grande vencedor do ranking geral auditado, junto com o título oficial da 1ª edição e contrato de trabalho garantido com o Dr. Pablo Melo.
+            </p>
+            <div class="podium-meta">
+              <span>Pagamento via Pix</span>
+              <span>Auditoria 100% orgânica</span>
+              <span>Contrato oficial incluso</span>
             </div>
-            <div class="prize-body">
-              <span class="prize-place">1º colocado</span>
-              <strong class="prize-amount">R$ 10.000</strong>
-              <p>Transferência direta via Pix, título de campeão da edição e contrato garantido com o Dr. Pablo Melo.</p>
+          </div>
+        </article>
+
+        <!-- 2º E 3º LUGARES ASSIMÉTRICOS + IPHONE 360 INTERATIVO -->
+        <div class="podium-secondary">
+          <article class="podium-card reveal">
+            <div class="podium-vitrine">
+              <canvas id="prize-canvas-2" class="prize-canvas" aria-label="Prisma 3D giratório do 2º lugar de 5 mil reais"></canvas>
+              <span class="vitrine-tag">2º colocado</span>
+            </div>
+            <div class="podium-card-body">
+              <strong class="podium-value">R$ 5.000</strong>
+              <p>Cinco mil reais direto no Pix, reconhecimento na transmissão final e vaga assegurada entre os 10 contratados da temporada.</p>
             </div>
           </article>
 
-          <article class="prize-card">
-            <div class="prize-stage">
-              <canvas id="prize-canvas-2" class="prize-canvas" aria-label="Animação 3D em Three.js do 2º lugar"></canvas>
-            </div>
-            <div class="prize-body">
-              <span class="prize-place">2º colocado</span>
-              <strong class="prize-amount">R$ 5.000</strong>
-              <p>Transferência direta via Pix, destaque oficial na live final e vaga garantida no Top 10 contratado.</p>
-            </div>
-          </article>
-
-          <article class="prize-card">
-            <div class="prize-stage prize-stage-360">
+          <article class="podium-card podium-iphone reveal">
+            <div class="podium-vitrine vitrine-360">
               <canvas id="prize-canvas-3" class="prize-canvas" aria-label="Modelo 3D interativo em 360 graus do iPhone do 3º lugar"></canvas>
-              <span class="hint-360" aria-hidden="true">Arraste para girar 360°</span>
+              <span class="vitrine-tag vitrine-tag-orange">3º colocado — 360°</span>
+              <button type="button" id="toggle-360-spin" class="btn-360-control" aria-pressed="true">Pausar rotação</button>
             </div>
-            <div class="prize-body">
-              <span class="prize-place">3º colocado</span>
-              <strong class="prize-amount">1 iPhone novo</strong>
-              <p>Aparelho lacrado para elevar sua edição mobile e contrato garantido entre os 10 melhores do Brasil.</p>
+            <div class="podium-card-body">
+              <strong class="podium-value">1 iPhone novo</strong>
+              <p>Clique e arraste o aparelho acima para girar em 360°. Prêmio lacrado para acelerar sua edição mobile, mais contrato garantido no Top 10.</p>
             </div>
           </article>
         </div>
 
-        <div class="contract-strip">
-          <div class="contract-strip-text">
-            <h3>Top 10 geral sai com contrato garantido</h3>
-            <p>Mesmo fora do pódio, encerrar os 3 meses entre os 10 melhores clipadores garante contrato de trabalho contínuo junto com o Dr. Pablo Melo.</p>
+        <!-- FAIXA EDITORIAL DO CONTRATO TOP 10 -->
+        <div class="contract-feature reveal">
+          <div class="contract-seal-wrap">
+            <img
+              src="./assets/contract-emblem.jpg"
+              alt="Emblema oficial do contrato garantido para o Top 10"
+              width="220"
+              height="220"
+              loading="lazy"
+            >
           </div>
-          <a class="btn btn-primary" href="#inscricao">Disputar vaga no Top 10</a>
+          <div class="contract-feature-copy">
+            <h3>Top 10 geral sai com contrato garantido de trabalho</h3>
+            <p>Não são apenas 3 vencedores. Encerrar os 3 meses entre os 10 melhores clipadores do Brasil garante contrato de trabalho contínuo ao lado do Dr. Pablo Melo.</p>
+          </div>
+          <a class="btn btn-orange" href="#inscricao">Disputar o Top 10</a>
         </div>
       </div>
     </section>
 
-    <!-- DUAS CATEGORIAS OFICIAIS -->
-    <section id="categorias" class="section">
+    <!-- 4. FULL-BLEED BLACK WAR ROOM: DUAS CATEGORIAS OFICIAIS + TIMELINE INTERATIVA -->
+    <section id="categorias" class="section section-black">
       <div class="container">
-        <div class="section-head">
-          <h2>Duas categorias para você competir do seu jeito</h2>
-          <p class="section-lead">Escolha começar postando rápido com material pronto ou criar cortes inéditos a partir dos vídeos brutos.</p>
+        <div class="section-header-split section-header-dark reveal">
+          <h2>Duas categorias para você competir</h2>
+          <p>Escolha começar rápido distribuindo vídeos prontos ou mostrar sua assinatura criativa editando materiais brutos inéditos.</p>
         </div>
 
-        <div class="categories-split">
-          <article class="category-panel panel-light">
-            <span class="panel-label">Categoria 1</span>
-            <h3>Vídeo Já Editado</h3>
-            <p>Ideal para quem quer começar a gerar visualizações imediatamente pelo celular. Você recebe vídeos já prontos nos envios semanais do WhatsApp e concentra toda a energia em legenda, capa, horários e constância.</p>
-            <ul class="clean-list">
-              <li>Vídeos prontos liberados toda semana na Comunidade</li>
-              <li>Não exige experiência prévia com softwares de edição</li>
-              <li>Foco total em distribuição e alcance orgânico</li>
-            </ul>
-          </article>
+        <div class="cat-switcher reveal" role="tablist" aria-label="Escolher categoria em destaque">
+          <button type="button" class="cat-switch-btn active" role="tab" aria-selected="true" data-mode="editado">
+            Vídeo Já Editado
+          </button>
+          <button type="button" class="cat-switch-btn" role="tab" aria-selected="false" data-mode="novo">
+            Clip Novo
+          </button>
+        </div>
 
-          <article class="category-panel panel-dark">
-            <span class="panel-label panel-label-orange">Categoria 2</span>
-            <h3>Clip Novo</h3>
-            <p>Feita para quem quer colocar identidade própria na edição. Você acessa o acervo de materiais brutos do Dr. Pablo Melo (entrevistas, podcasts e bastidores) e cria cortes originais do zero.</p>
-            <ul class="clean-list">
-              <li>Acesso semanal a vídeos brutos inéditos</li>
-              <li>Liberdade criativa para criar ganchos, ritmo e legendas</li>
-              <li>Alto destaque para conquistar uma vaga no Top 10 contratado</li>
-            </ul>
-          </article>
+        <div class="cat-showcase reveal">
+          <div class="cat-panels">
+            <article class="cat-box active" data-cat-panel="editado">
+              <span class="cat-num">Categoria 1</span>
+              <h3>Vídeo Já Editado</h3>
+              <p>Criada para quem quer começar a gerar visualizações hoje mesmo pelo celular, sem precisar dominar softwares avançados. Você recebe cortes já prontos toda semana na Comunidade do WhatsApp e foca em estratégia de postagem, horários, capas e constância.</p>
+              <ul class="dot-list">
+                <li>Vídeos prontos liberados semanalmente no grupo oficial</li>
+                <li>Ideal para iniciantes e operação 100% pelo celular</li>
+                <li>Foco em consistência diária e explosão de alcance</li>
+              </ul>
+            </article>
+
+            <article class="cat-box" data-cat-panel="novo">
+              <span class="cat-num">Categoria 2</span>
+              <h3>Clip Novo</h3>
+              <p>Desenhada para quem quer colocar estilo próprio na edição. Você acessa os vídeos brutos inéditos do Dr. Pablo Melo (entrevistas, podcasts e bastidores) e cria cortes originais do zero com gancho forte nos 3 primeiros segundos e legenda dinâmica.</p>
+              <ul class="dot-list">
+                <li>Acesso semanal ao Drive com vídeos brutos inéditos</li>
+                <li>Liberdade criativa total em ritmo, cortes e narrativa</li>
+                <li>Destaque máximo na avaliação para o Top 10 contratado</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Editorial Live Timeline Visualizer (Black + White + Orange) -->
+          <div class="editor-board">
+            <div class="editor-board-top">
+              <strong id="board-title">Fluxo de Vídeo Já Editado</strong>
+              <span class="mono-tag">9:16 • 60 fps</span>
+            </div>
+            <canvas id="timeline-canvas" width="540" height="270" aria-label="Visualização animada de timeline de edição de cortes"></canvas>
+            <div class="editor-board-stats">
+              <div>
+                <span>Gancho inicial</span>
+                <strong class="mono-val">00:00 — 00:03</strong>
+              </div>
+              <div>
+                <span>Ritmo recomendado</span>
+                <strong class="mono-val">3 a 5 cortes/dia</strong>
+              </div>
+              <div>
+                <span>Plataformas</span>
+                <strong class="mono-val">TikTok, Reels, Shorts</strong>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- QUEM É O DR. PABLO MELO -->
-    <section id="sobre-pablo" class="section section-tinted">
-      <div class="container bio-grid">
-        <div class="bio-photo-wrap">
+    <!-- 5. MAGAZINE SPREAD: QUEM É O DR. PABLO MELO -->
+    <section id="sobre-pablo" class="section">
+      <div class="container bio-spread">
+        <div class="bio-visual reveal">
+          <div class="bio-backdrop" aria-hidden="true"></div>
           <img
             src="./assets/dr-pablo-melo.jpg"
-            alt="Retrato de Dr. Pablo Melo em estúdio"
+            alt="Retrato oficial de Dr. Pablo Melo (@drpablomelo)"
             width="900"
             height="900"
             loading="lazy"
-            class="bio-photo"
+            class="bio-portrait"
           >
         </div>
 
-        <div class="bio-content">
+        <div class="bio-copy reveal">
           <h2>Quem é o Dr. Pablo Melo</h2>
+          <blockquote class="editorial-quote">
+            “Comunicação direta, presença firme e conteúdo que prende atenção nos primeiros segundos.”
+          </blockquote>
           <p>
-            <strong>Dr. Pablo Melo (@drpablomelo)</strong> combina postura de autoridade, comunicação direta e posicionamento forte. Esse estilo direto ao ponto prende a atenção logo nos primeiros segundos e facilita que cortes curtos ganhem retenção e compartilhamentos orgânicos no TikTok, Reels e YouTube Shorts.
+            <strong>Dr. Pablo Melo (@drpablomelo)</strong> construiu uma presença marcada por autoridade e falas diretas ao ponto. Para quem edita vídeos curtos, isso significa matéria-prima rara: trechos claros, fortes e naturalmente compartilháveis no TikTok, Instagram Reels e YouTube Shorts.
           </p>
           <p>
-            O <strong>1º Campeonato Brasileiro de Clipadores Amadores</strong> nasce para revelar novos talentos da edição e distribuição digital em todo o Brasil. Quem se destacar durante os 90 dias não concorre apenas à premiação principal: os 10 melhores colocados fecham contrato de trabalho para atuar diretamente na operação de conteúdo do Dr. Pablo Melo.
+            O <strong>1º Campeonato Brasileiro de Clipadores Amadores</strong> foi criado para unir mais de 500 criadores em torno dessa distribuição orgânica durante 90 dias e abrir portas reais no mercado digital. Os 10 melhores colocados saem com contrato de trabalho garantido ao lado dele.
           </p>
-          <div class="bio-actions">
-            <a class="btn btn-dark" href="https://www.instagram.com/drpablomelo/" target="_blank" rel="noopener noreferrer">Acessar @drpablomelo no Instagram</a>
+          <div class="bio-cta">
+            <a class="btn btn-black" href="https://www.instagram.com/drpablomelo/" target="_blank" rel="noopener noreferrer">Conhecer @drpablomelo no Instagram</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- JORNADA DE 90 DIAS + SIMULADOR DE PATENTES -->
-    <section id="jornada" class="section">
+    <!-- 6. JORNADA DE 90 DIAS + SIMULADOR TÁTIL DE PATENTES -->
+    <section id="jornada" class="section section-ivory">
       <div class="container">
-        <div class="section-head">
-          <h2>Como funcionam os 3 meses de campeonato</h2>
-          <p class="section-lead">Um calendário claro para manter o ritmo do primeiro ao último dia, com metas progressivas de visualizações.</p>
+        <div class="section-header-split reveal">
+          <h2>90 dias desenhados para você evoluir</h2>
+          <p>Sem competição parada: o campeonato avança em três fases com placares quinzenais, semanas de pontuação dobrada e marcos de patentes.</p>
         </div>
 
-        <ol class="steps-row">
+        <ol class="months-grid reveal">
           <li>
-            <span class="step-index">Mês 1</span>
+            <span class="month-tag">Mês 1</span>
             <h3>Aquecimento e ativação</h3>
             <p>Entre na Comunidade do WhatsApp, escolha sua categoria e publique seu primeiro corte oficial nos primeiros 7 dias.</p>
           </li>
           <li>
-            <span class="step-index">Mês 2</span>
-            <h3>Aceleração e desafios</h3>
-            <p>Semanas com pontuação dobrada em vídeos estratégicos, drops inéditos toda segunda-feira e placares quinzenais.</p>
+            <span class="month-tag">Mês 2</span>
+            <h3>Sprints 2x e aceleração</h3>
+            <p>Semanas com multiplicador em vídeos estratégicos, drops inéditos toda semana e placar parcial atualizado.</p>
           </li>
           <li>
-            <span class="step-index">Mês 3</span>
-            <h3>Reta final e premiação</h3>
-            <p>Placar semanal, auditoria completa via Analytics e transmissão ao vivo anunciando os vencedores e os 10 contratados.</p>
+            <span class="month-tag">Mês 3</span>
+            <h3>Reta final e live oficial</h3>
+            <p>Placar semanal, auditoria completa via Analytics e transmissão ao vivo anunciando o pódio e os 10 contratados.</p>
           </li>
         </ol>
 
-        <div class="simulator-panel">
-          <div class="sim-top">
+        <div class="sim-card reveal">
+          <div class="sim-head">
             <div>
-              <h3>Simule sua patente na temporada</h3>
-              <p>Arraste a barra para visualizar os marcos de visualizações orgânicas acumuladas ao longo dos 90 dias.</p>
+              <h3>Simulador de patente da temporada</h3>
+              <p>Arraste o controle abaixo para ver qual patente você desbloqueia conforme acumula visualizações orgânicas nos 3 meses.</p>
             </div>
-            <div class="sim-result">
+            <div class="sim-readout">
               <span>Patente alcançada</span>
               <strong id="sim-rank-name">Clipador Validado</strong>
             </div>
           </div>
 
-          <label for="views-slider" class="sim-slider-label">
-            Visualizações orgânicas acumuladas: <strong id="sim-views-value">250.000 views</strong>
-          </label>
-          <input type="range" id="views-slider" min="10000" max="5000000" step="10000" value="250000">
+          <div class="sim-slider-wrap">
+            <label for="views-slider" class="sim-label">
+              Visualizações orgânicas acumuladas: <strong id="sim-views-value" class="mono-val">250.000 views</strong>
+            </label>
+            <input type="range" id="views-slider" min="10000" max="5000000" step="10000" value="250000">
+            <div class="sim-progress-track" aria-hidden="true">
+              <div class="sim-progress-fill" id="sim-progress-fill"></div>
+            </div>
+          </div>
 
-          <div class="sim-milestones" aria-live="polite">
-            <span class="milestone active" data-threshold="10000">10 mil: Corte validado</span>
-            <span class="milestone active" data-threshold="100000">100 mil: Clipador validado</span>
-            <span class="milestone" data-threshold="500000">500 mil: Em ascensão</span>
-            <span class="milestone" data-threshold="1000000">1 milhão: Clube do Milhão</span>
-            <span class="milestone" data-threshold="3000000">3 milhões+: Zona Top 10 e Contrato</span>
+          <div class="sim-tiers" aria-live="polite">
+            <span class="tier active" data-threshold="10000">10 mil • Corte validado</span>
+            <span class="tier active" data-threshold="100000">100 mil • Clipador validado</span>
+            <span class="tier" data-threshold="500000">500 mil • Em ascensão</span>
+            <span class="tier" data-threshold="1000000">1 milhão • Clube do Milhão</span>
+            <span class="tier" data-threshold="3000000">3 milhões+ • Zona Top 10 e Contrato</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REGRAS & TOLERÂNCIA ZERO CONTRA BOTS -->
-    <section id="regras" class="section section-tinted">
+    <!-- 7. REGRAS & PROTOCOLO ANTI-BOT -->
+    <section id="regras" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Regras oficiais e política anti-bot</h2>
-          <p class="section-lead">Competição justa, baseada exclusivamente em visualizações orgânicas auditadas.</p>
+        <div class="section-header-split reveal">
+          <h2>Regras oficiais e fair play</h2>
+          <p>Critérios objetivos, auditoria real e tolerância zero contra qualquer forma de manipulação.</p>
         </div>
 
-        <div class="antibot-banner" role="region" aria-label="Política de tolerância zero contra bots">
-          <svg class="antibot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <path d="M12 8v4M12 16h.01"></path>
-          </svg>
+        <div class="antibot-strip reveal" role="region" aria-label="Regra de tolerância zero contra bots">
+          <div class="antibot-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M12 8v4M12 16h.01"></path>
+            </svg>
+          </div>
           <div>
             <h3>Tolerância zero contra bots e visualizações artificiais</h3>
-            <p>Qualquer uso de bots, compra de visualizações, curtidas, comentários ou automação artificial resulta em desclassificação imediata e permanente. Todos os finalistas enviam gravação de tela abrindo o Analytics nativo dos vídeos principais.</p>
+            <p>Qualquer indício de bots, compra de views, curtidas, comentários ou automação artificial gera desclassificação imediata e permanente. Todos os finalistas passam por auditoria obrigatória via gravação de tela abrindo o Analytics nativo dos vídeos principais.</p>
           </div>
         </div>
 
-        <div class="rules-columns">
-          <div>
-            <h3>Elegibilidade e ativação</h3>
-            <ul class="clean-list">
-              <li>Aberto a clipadores amadores, com 1 cadastro por CPF.</li>
+        <div class="rulebook-grid reveal">
+          <div class="rulebook-col">
+            <h3>Elegibilidade e participação</h3>
+            <ul class="rule-list">
+              <li>Aberto a clipadores amadores, com 1 cadastro oficial por CPF.</li>
               <li>Permitido operar até 3 perfis por plataforma vinculados ao mesmo CPF.</li>
               <li>Corte de ativação obrigatório nos primeiros 7 dias após entrar no grupo.</li>
               <li>Plataformas válidas: TikTok, Instagram Reels e YouTube Shorts.</li>
             </ul>
           </div>
 
-          <div>
+          <div class="rulebook-col">
             <h3>Rastreamento e proteção de imagem</h3>
-            <ul class="clean-list">
-              <li>Marque <strong>@drpablomelo</strong> e use a hashtag <strong>#CampeonatoPabloMelo</strong> em toda publicação.</li>
-              <li>Use apenas os materiais oficiais disponibilizados no Drive do campeonato.</li>
-              <li>Proibido tirar falas de contexto ou associar a imagem a apostas, política ou promessas irreais.</li>
-              <li>Ao se inscrever, você autoriza o repost dos cortes participantes nos canais oficiais.</li>
+            <ul class="rule-list">
+              <li>Marque <strong>@drpablomelo</strong> e use <strong>#CampeonatoPabloMelo</strong> em toda postagem.</li>
+              <li>Utilize apenas os materiais oficiais disponibilizados no Drive do campeonato.</li>
+              <li>Proibido distorcer falas ou associar a imagem a apostas, política ou promessas irreais.</li>
+              <li>Ao participar, você autoriza o repost dos cortes nos canais oficiais do Dr. Pablo Melo.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FORMULÁRIO DE INSCRIÇÃO -->
-    <section id="inscricao" class="section section-dark">
-      <div class="container signup-grid">
-        <div class="signup-intro">
-          <h2>Garanta sua vaga gratuita agora</h2>
-          <p>Preencha sua ficha em menos de 30 segundos, escolha sua categoria e entre imediatamente na Comunidade Oficial do WhatsApp para receber os materiais da semana.</p>
+    <!-- 8. GRAND FINALE 50/50 SPLIT: LARANJA VIBRANTE + FORMULÁRIO BRANCO -->
+    <section id="inscricao" class="signup-band">
+      <div class="signup-split">
+        <div class="signup-left">
+          <div class="signup-left-inner">
+            <h2>Entre na disputa em 30 segundos.</h2>
+            <p>Preencha sua ficha gratuita ao lado, escolha sua categoria e receba acesso imediato à Comunidade Oficial do WhatsApp com os materiais da semana.</p>
 
-          <ul class="clean-list clean-list-dark">
-            <li>Inscrição 100% gratuita, sem taxas escondidas</li>
-            <li>Acesso imediato à Comunidade do WhatsApp</li>
-            <li>Participação válida para todos os 3 meses</li>
-          </ul>
+            <ul class="signup-perks">
+              <li>Inscrição 100% gratuita, sem taxas</li>
+              <li>Prêmios reais: R$ 10 mil, R$ 5 mil e 1 iPhone</li>
+              <li>Contrato garantido para o Top 10 geral</li>
+              <li>Duas categorias: Vídeo Já Editado e Clip Novo</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="form-card">
-          <form id="signup-form" novalidate aria-labelledby="form-title">
-            <h3 id="form-title">Ficha de inscrição</h3>
+        <div class="signup-right">
+          <div class="signup-right-inner">
+            <form id="signup-form" novalidate aria-labelledby="form-title">
+              <h3 id="form-title">Ficha de inscrição oficial</h3>
 
-            <div class="honeypot" aria-hidden="true">
-              <label for="company-website">Não preencha este campo</label>
-              <input type="text" id="company-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="field">
-              <label for="full-name">Nome completo <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="full-name" name="full_name" autocomplete="name" enterkeyhint="next" required minlength="3" aria-describedby="full-name-error">
-              <span class="error-msg" id="full-name-error" aria-live="polite"></span>
-            </div>
-
-            <div class="field">
-              <label for="whatsapp">WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" enterkeyhint="next" required aria-describedby="whatsapp-hint whatsapp-error">
-              <span class="hint" id="whatsapp-hint">Exemplo: (11) 99999-9999</span>
-              <span class="error-msg" id="whatsapp-error" aria-live="polite"></span>
-            </div>
-
-            <div class="field">
-              <label for="handle">@ do seu perfil principal <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="handle" name="handle" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" required minlength="2" aria-describedby="handle-hint handle-error">
-              <span class="hint" id="handle-hint">Pode ser uma conta nova criada para os cortes</span>
-              <span class="error-msg" id="handle-error" aria-live="polite"></span>
-            </div>
-
-            <fieldset class="field fieldset-radio">
-              <legend>Categoria de participação <span class="req" aria-hidden="true">*</span></legend>
-              <div class="radio-group">
-                <label class="radio-option" for="cat-editado">
-                  <input type="radio" id="cat-editado" name="category" value="Vídeo Já Editado" required>
-                  <span>Vídeo Já Editado</span>
-                </label>
-                <label class="radio-option" for="cat-novo">
-                  <input type="radio" id="cat-novo" name="category" value="Clip Novo">
-                  <span>Clip Novo</span>
-                </label>
-                <label class="radio-option" for="cat-ambas">
-                  <input type="radio" id="cat-ambas" name="category" value="Ambas as Categorias">
-                  <span>Ambas</span>
-                </label>
+              <div class="honeypot" aria-hidden="true">
+                <label for="company-website">Não preencha este campo</label>
+                <input type="text" id="company-website" name="website" tabindex="-1" autocomplete="off">
               </div>
-              <span class="error-msg" id="category-error" aria-live="polite"></span>
-            </fieldset>
 
-            <fieldset class="field fieldset-radio">
-              <legend>Plataforma principal <span class="req" aria-hidden="true">*</span></legend>
-              <div class="radio-group">
-                <label class="radio-option" for="plat-tiktok">
-                  <input type="radio" id="plat-tiktok" name="platform" value="TikTok" required>
-                  <span>TikTok</span>
-                </label>
-                <label class="radio-option" for="plat-reels">
-                  <input type="radio" id="plat-reels" name="platform" value="Instagram Reels">
-                  <span>Instagram Reels</span>
-                </label>
-                <label class="radio-option" for="plat-shorts">
-                  <input type="radio" id="plat-shorts" name="platform" value="YouTube Shorts">
-                  <span>YouTube Shorts</span>
-                </label>
+              <div class="field">
+                <label for="full-name">Nome completo <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="full-name" name="full_name" autocomplete="name" enterkeyhint="next" required minlength="3" aria-describedby="full-name-error">
+                <span class="error-msg" id="full-name-error" aria-live="polite"></span>
               </div>
-              <span class="error-msg" id="platform-error" aria-live="polite"></span>
-            </fieldset>
 
-            <div class="field field-checkbox">
-              <div class="checkbox-row">
-                <input type="checkbox" id="accept-rules" name="accept_rules" required aria-describedby="rules-error">
-                <label for="accept-rules">Concordo com as regras do campeonato e estou ciente de que o uso de bots gera desclassificação imediata.</label>
+              <div class="field">
+                <label for="whatsapp">WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" enterkeyhint="next" required aria-describedby="whatsapp-hint whatsapp-error">
+                <span class="hint" id="whatsapp-hint">Exemplo: (11) 99999-9999</span>
+                <span class="error-msg" id="whatsapp-error" aria-live="polite"></span>
               </div>
-              <span class="error-msg" id="rules-error" aria-live="polite"></span>
-            </div>
 
-            <button type="submit" id="submit-btn" class="btn btn-primary btn-block btn-lg">
-              Confirmar inscrição e ir para o WhatsApp
-            </button>
+              <div class="field">
+                <label for="handle">@ do seu perfil principal <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="handle" name="handle" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" required minlength="2" aria-describedby="handle-hint handle-error">
+                <span class="hint" id="handle-hint">Pode ser um perfil novo criado para os cortes</span>
+                <span class="error-msg" id="handle-error" aria-live="polite"></span>
+              </div>
 
-            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
-          </form>
+              <fieldset class="field fieldset-radio">
+                <legend>Categoria de participação <span class="req" aria-hidden="true">*</span></legend>
+                <div class="radio-group">
+                  <label class="radio-option" for="cat-editado">
+                    <input type="radio" id="cat-editado" name="category" value="Vídeo Já Editado" required>
+                    <span>Vídeo Já Editado</span>
+                  </label>
+                  <label class="radio-option" for="cat-novo">
+                    <input type="radio" id="cat-novo" name="category" value="Clip Novo">
+                    <span>Clip Novo</span>
+                  </label>
+                  <label class="radio-option" for="cat-ambas">
+                    <input type="radio" id="cat-ambas" name="category" value="Ambas as Categorias">
+                    <span>Ambas</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="category-error" aria-live="polite"></span>
+              </fieldset>
+
+              <fieldset class="field fieldset-radio">
+                <legend>Plataforma principal <span class="req" aria-hidden="true">*</span></legend>
+                <div class="radio-group">
+                  <label class="radio-option" for="plat-tiktok">
+                    <input type="radio" id="plat-tiktok" name="platform" value="TikTok" required>
+                    <span>TikTok</span>
+                  </label>
+                  <label class="radio-option" for="plat-reels">
+                    <input type="radio" id="plat-reels" name="platform" value="Instagram Reels">
+                    <span>Instagram Reels</span>
+                  </label>
+                  <label class="radio-option" for="plat-shorts">
+                    <input type="radio" id="plat-shorts" name="platform" value="YouTube Shorts">
+                    <span>YouTube Shorts</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="platform-error" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="field field-checkbox">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="accept-rules" name="accept_rules" required aria-describedby="rules-error">
+                  <label for="accept-rules">Concordo com as regras do campeonato e sei que o uso de bots gera desclassificação imediata.</label>
+                </div>
+                <span class="error-msg" id="rules-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn btn-black btn-block btn-lg">
+                Confirmar inscrição e ir para o WhatsApp
+              </button>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- 9. FAQ EDITORIAL -->
     <section id="faq" class="section" aria-labelledby="faq-heading">
       <div class="container faq-container">
-        <div class="section-head">
-          <h2 id="faq-heading">Perguntas frequentes</h2>
-        </div>
+        <h2 id="faq-heading" class="faq-title">Perguntas frequentes</h2>
 
         <div class="faq-list">
           <details name="faq">
@@ -434,8 +557,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>@drpablomelo</strong>, 1º Campeonato Brasileiro de Clipadores Amadores</p>
-      <p class="footer-note">Concurso de mérito e desempenho. Inscrição gratuita. Duração de 3 meses.</p>
+      <p><strong>@drpablomelo</strong> — 1º Campeonato Brasileiro de Clipadores Amadores</p>
+      <p class="footer-note">Concurso de mérito e desempenho. Inscrição gratuita. 90 dias de duração.</p>
     </div>
   </footer>
 

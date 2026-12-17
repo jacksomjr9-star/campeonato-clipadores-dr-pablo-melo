@@ -7,6 +7,8 @@ const CONFIG = {
   LEAD_WEBHOOK_URL: '',
 };
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js-ready');
 initPrizeScenes();
 
 // Inicializa o Meta Pixel se o ID estiver preenchido
@@ -32,17 +34,144 @@ if (CONFIG.META_PIXEL_ID) {
 }
 
 // ==========================================
-// 1. SIMULADOR DE PATENTE & VIEWS
+// 1. SCROLL REVEAL
+// ==========================================
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+// ==========================================
+// 2. CATEGORY SWITCHER + EDITORIAL TIMELINE CANVAS
+// ==========================================
+let activeMode = 'editado';
+const switchBtns = Array.from(document.querySelectorAll('.cat-switch-btn'));
+const catPanels = Array.from(document.querySelectorAll('[data-cat-panel]'));
+const boardTitle = document.getElementById('board-title');
+
+switchBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeMode = btn.dataset.mode || 'editado';
+    switchBtns.forEach((b) => {
+      const isAct = b === btn;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', String(isAct));
+    });
+    catPanels.forEach((p) => {
+      p.classList.toggle('active', p.dataset.catPanel === activeMode);
+    });
+    if (boardTitle) {
+      boardTitle.textContent =
+        activeMode === 'novo'
+          ? 'Fluxo de Clip Novo (Edição Original)'
+          : 'Fluxo de Vídeo Já Editado';
+    }
+  });
+});
+
+(function initEditorialTimeline() {
+  const canvas = document.getElementById('timeline-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let playhead = 0;
+  const barCount = 42;
+
+  function draw(now) {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle vertical beat lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 24; x < w; x += 48) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+
+    const tracks =
+      activeMode === 'novo'
+        ? [
+            { y: 34, h: 36, label: 'MATERIAL BRUTO', color: '#ffffff', segs: [[18, 120], [148, 130], [288, 110], [408, 112]] },
+            { y: 88, h: 32, label: 'LEGENDA + GANCHO', color: '#ff4d00', segs: [[18, 70], [98, 95], [204, 115], [330, 185]] },
+            { y: 136, h: 28, label: 'TRILHA & CORTES', color: '#b5b1aa', segs: [[24, 160], [196, 145], [352, 160]] },
+          ]
+        : [
+            { y: 34, h: 42, label: 'VÍDEO PRONTO 9:16', color: '#ff4d00', segs: [[18, 504]] },
+            { y: 94, h: 32, label: 'CAPA + TÍTULO VIRAL', color: '#ffffff', segs: [[18, 160], [190, 330]] },
+            { y: 140, h: 26, label: 'POSTAGEM + HASHTAG', color: '#b5b1aa', segs: [[18, 504]] },
+          ];
+
+    tracks.forEach((tr) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.03)';
+      ctx.fillRect(12, tr.y, w - 24, tr.h);
+      tr.segs.forEach(([sx, sw]) => {
+        ctx.fillStyle = tr.color === '#ff4d00' ? 'rgba(255,77,0,0.22)' : 'rgba(255,255,255,0.08)';
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(sx, tr.y + 4, sw, tr.h - 8);
+        ctx.strokeRect(sx, tr.y + 4, sw, tr.h - 8);
+      });
+      ctx.fillStyle = '#b5b1aa';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillText(tr.label, 16, tr.y - 6);
+    });
+
+    // Audio waveform bars at bottom
+    const t = now * 0.003;
+    const baseY = 248;
+    const gap = (w - 36) / barCount;
+    for (let i = 0; i < barCount; i++) {
+      const wave = Math.abs(Math.sin(t + i * 0.34) * Math.cos(t * 0.55 + i * 0.2));
+      const bh = 8 + wave * 46;
+      ctx.fillStyle = i % 3 === 0 ? '#ff4d00' : '#f7f4ef';
+      ctx.fillRect(18 + i * gap, baseY - bh, gap - 4, bh);
+    }
+
+    if (!prefersReducedMotion) {
+      playhead = (playhead + 1.6) % (w - 36);
+    }
+    const px = 18 + playhead;
+    ctx.strokeStyle = '#ff4d00';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, 12);
+    ctx.lineTo(px, h - 12);
+    ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ==========================================
+// 3. SIMULADOR DE PATENTE & VIEWS
 // ==========================================
 const viewsSlider = document.getElementById('views-slider');
 const viewsValue = document.getElementById('sim-views-value');
 const rankName = document.getElementById('sim-rank-name');
-const milestones = Array.from(document.querySelectorAll('.milestone'));
+const progressFill = document.getElementById('sim-progress-fill');
+const tiers = Array.from(document.querySelectorAll('.tier'));
 
 function updateSimulator() {
   if (!viewsSlider) return;
   const views = Number(viewsSlider.value);
   viewsValue.textContent = `${views.toLocaleString('pt-BR')} views`;
+
+  const pct = Math.min(100, Math.max(4, Math.round((views / 5000000) * 100)));
+  if (progressFill) progressFill.style.inlineSize = `${pct}%`;
 
   if (views >= 3000000) rankName.textContent = 'Zona Top 10 e Contrato';
   else if (views >= 1000000) rankName.textContent = 'Clube do Milhão';
@@ -50,7 +179,7 @@ function updateSimulator() {
   else if (views >= 100000) rankName.textContent = 'Clipador Validado';
   else rankName.textContent = 'Iniciante';
 
-  milestones.forEach((pill) => {
+  tiers.forEach((pill) => {
     const threshold = Number(pill.dataset.threshold || 0);
     pill.classList.toggle('active', views >= threshold);
   });
@@ -62,7 +191,63 @@ if (viewsSlider) {
 }
 
 // ==========================================
-// 2. FORMULÁRIO DE INSCRIÇÃO ACESSÍVEL
+// 4. CONFETTI BURST (ORANGE + BLACK + WHITE)
+// ==========================================
+const confCanvas = document.getElementById('confetti-canvas');
+const confCtx = confCanvas ? confCanvas.getContext('2d') : null;
+const pieces = [];
+
+function resizeConf() {
+  if (!confCanvas) return;
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+}
+resizeConf();
+window.addEventListener('resize', resizeConf);
+
+function fireConfetti(x, y) {
+  if (!confCtx || prefersReducedMotion) return;
+  const colors = ['#ff4d00', '#0d0d0d', '#f7f4ef', '#ff8547'];
+  for (let i = 0; i < 65; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 3 + Math.random() * 9;
+    pieces.push({
+      x,
+      y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 3,
+      size: 4 + Math.random() * 5,
+      alpha: 1,
+      color: colors[i % colors.length],
+    });
+  }
+}
+
+function tickConfetti() {
+  if (confCtx && confCanvas && pieces.length > 0) {
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    for (let i = pieces.length - 1; i >= 0; i--) {
+      const p = pieces[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.22;
+      p.alpha -= 0.018;
+      if (p.alpha <= 0) {
+        pieces.splice(i, 1);
+        continue;
+      }
+      confCtx.globalAlpha = p.alpha;
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(p.x, p.y, p.size, p.size);
+    }
+    confCtx.globalAlpha = 1;
+  }
+  requestAnimationFrame(tickConfetti);
+}
+tickConfetti();
+
+// ==========================================
+// 5. FORMULÁRIO DE INSCRIÇÃO ACESSÍVEL
 // ==========================================
 const form = document.getElementById('signup-form');
 const submitBtn = document.getElementById('submit-btn');
@@ -228,6 +413,9 @@ form.addEventListener('submit', async (e) => {
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'Lead', { content_name: 'Campeonato Clipadores Dr Pablo Melo' });
   }
+
+  const rect = submitBtn.getBoundingClientRect();
+  fireConfetti(rect.left + rect.width / 2, rect.top);
 
   statusBox.hidden = false;
   statusBox.textContent = '';
